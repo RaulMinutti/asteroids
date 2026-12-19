@@ -3,11 +3,22 @@ from constants import LINE_WIDTH, ASTEROID_MIN_RADIUS
 from circleshape import CircleShape
 from logger import log_event
 import random
+import pygame
+
+
 class Asteroid(CircleShape):
-    def __init__(self, x: float, y: float, radius: float) -> None:
+    def __init__(self, x, y, radius):
         super().__init__(x, y, radius)
-    def draw(self, screen: pygame.Surface) -> None:
-        pygame.draw.circle(screen, "white", self.position, self.radius, LINE_WIDTH)
+
+        # Load image and scale it to twice the radius (width and height)
+        image = pygame.image.load("Burgerito.png").convert_alpha()
+        diameter = int(radius * 2)
+        self.image = pygame.transform.scale(image, (diameter, diameter))
+
+    def draw(self, screen):
+        # Center the image over self.position
+        rect = self.image.get_rect(center=(self.position.x, self.position.y))
+        screen.blit(self.image, rect)
         
 
     def update(self, dt: float):
